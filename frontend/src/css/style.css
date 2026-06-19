@@ -1,0 +1,368 @@
+/* ==========================================================================
+   БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ И СЕТКИ
+   ========================================================================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  margin: 0;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* ГЛАВНЫЙ КОНТЕЙНЕР */
+.manager-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* ЛЕВАЯ КОЛОНКА (МЕНЕДЖЕР КАРТИНОК) */
+.image-manager-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  flex-shrink: 0;
+}
+
+/* ПРАВАЯ КОЛОНКА (HELPDESK / ТИКЕТЫ) */
+.helpdesk-app-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+  max-width: 440px;
+}
+
+/* ==========================================================================
+   ЛЕВАЯ ЧАСТЬ: СТИЛИ ДЛЯ КАРТИНОК И ДРОП-ЗОНЫ
+   ========================================================================== */
+.drop-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 50px 20px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.drop-zone:hover {
+  border-color: #3b82f6;
+  background-color: #f1f5f9;
+}
+
+.drop-zone-text {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.drop-zone-text span {
+  display: block;
+  font-size: 13px;
+  color: #3b82f6;
+  margin-top: 5px;
+  text-decoration: underline;
+}
+
+/* Сетка картинок снизу */
+#gallery {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.image-wrapper {
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 5px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  height: 120px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Крестик удаления */
+.image-delete-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #ef4444;
+  border-radius: 50%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+
+.image-delete-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   ПРАВАЯ ЧАСТЬ: HELPDESK (ТИКЕТЫ)
+   ========================================================================== */
+.helpdesk-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button,
+.add-ticket-btn,
+.modal-btn {
+  font-family: inherit;
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover,
+.add-ticket-btn:hover {
+  background-color: #2563eb;
+}
+
+.tickets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  margin: 22px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-main-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-grow: 1;
+}
+
+.ticket-status {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  /* ЦЕНТРИРУЕМ ГАЛОЧКУ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: transparent;
+  user-select: none;
+}
+
+.ticket-status.done {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.ticket-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.ticket-date {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.ticket-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
+}
+
+.edit-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.delete-btn {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
+.delete-btn:hover {
+  background-color: #fca5a5;
+}
+
+.ticket-description {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   МОДАЛЬНЫЕ ОКНА
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 440px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 20px 0;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.modal-btn-cancel {
+  background-color: #94a3b8;
+}
+
+.modal-btn-cancel:hover {
+  background-color: #64748b;
+}
+
+.hidden {
+  display: none !important;
+}
