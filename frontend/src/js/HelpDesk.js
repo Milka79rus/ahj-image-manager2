@@ -117,7 +117,7 @@ export default class HelpDesk {
       if (fileInput.files[0]) {
         const formData = new FormData();
         formData.append('file', fileInput.files[0]);
-        const res = await fetch('http://localhost:7070/?method=createFile', { method: 'POST', body: formData });
+        const res = await fetch('http://localhost:7070/files', { method: 'POST', body: formData });
         const data = await res.json();
         path = data.path;
         fileUploaded = true;

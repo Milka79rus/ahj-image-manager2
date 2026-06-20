@@ -10,7 +10,6 @@ export default class TicketView {
       })
       .replace(',', '');
 
-    // Если у тикета есть путь к файлу, создаем HTML для картинки
     const fileHtml = ticket.path
       ? `<div class="ticket-file">
            <img src="http://localhost:7070${ticket.path}" alt="attachment" style="max-width: 150px; display: block; margin: 10px 0;">

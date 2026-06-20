@@ -12,15 +12,15 @@ export default class ImageManager {
 
   async loadImages() {
     try {
-      const response = await fetch('http://localhost:7070/?method=allFiles');
+      const response = await fetch('http://localhost:7070/files');
       const files = await response.json();
       this.gallery.innerHTML = '';
       files.forEach((file) => {
         this.renderPreview(file.path, file.id);
       });
     } catch (error) {
-      // Ошибку сети при загрузке картинок просто игнорируем,
-      // чтобы не ломать поток выполнения
+      // eslint-disable-next-line no-console
+      console.error('Ошибка загрузки изображений:', error);
     }
   }
 
@@ -52,11 +52,11 @@ export default class ImageManager {
         const wrapper = e.target.closest('.image-wrapper');
         const { id } = wrapper.dataset;
         try {
-          await fetch(`http://localhost:7070/?method=deleteFile&id=${id}`);
+          await fetch(`http://localhost:7070/files/${id}`, { method: 'DELETE' });
           wrapper.remove();
         } catch (err) {
-          // Если файл не удалился, ничего не делаем,
-          // так как UI уже может быть неактуален
+          // eslint-disable-next-line no-console
+          console.error('Ошибка при удалении:', err);
         }
       }
     });
@@ -64,21 +64,21 @@ export default class ImageManager {
 
   handleFiles(files) {
     Array.from(files).forEach(async (file) => {
-      // Если файл не картинка — просто прерываем выполнение без алертов
       if (!file.type.startsWith('image/')) return;
 
       const formData = new FormData();
       formData.append('file', file);
 
       try {
-        const response = await fetch('http://localhost:7070/?method=createFile', {
+        const response = await fetch('http://localhost:7070/files', {
           method: 'POST',
           body: formData,
         });
         const data = await response.json();
         this.renderPreview(data.path, data.id);
-      } catch (err) {
-        // Ошибка загрузки игнорируется
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error('Ошибка при загрузке файла:', error);
       }
     });
   }
